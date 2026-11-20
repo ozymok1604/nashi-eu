@@ -11,6 +11,12 @@ export const siteMetadata: Metadata = {
     description: siteConfig.subtitle,
     locale: 'uk_UA',
     type: 'website',
+    images: [siteConfig.ogImage],
+  },
+  // Large image card on X and other sites that read Twitter tags.
+  twitter: {
+    card: 'summary_large_image',
+    images: [siteConfig.ogImage.url],
   },
 };
 

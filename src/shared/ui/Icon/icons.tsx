@@ -22,6 +22,7 @@ export const icons = {
     </>
   ),
   check: <path d="M20 6 9 17l-5-5" />,
+  plus: <path d="M12 5v14M5 12h14" />,
   image: (
     <>
       <rect x="3" y="3" width="18" height="18" rx="2" />

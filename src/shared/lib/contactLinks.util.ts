@@ -7,8 +7,13 @@ export const getWhatsappUrl = (phone: string): string => `https://wa.me/${phone.
 
 export const getPhoneUrl = (phone: string): string => `tel:${phone.replace(/[^\d+]/g, '')}`;
 
-export const getInstagramUrl = (username: string): string =>
-  `https://www.instagram.com/${encodeURIComponent(stripAt(username))}/`;
+/** Accepts a username ("name", "@name") or a profile link ("https://www.instagram.com/name?utm=..."). */
+export const getInstagramUrl = (value: string): string => {
+  const trimmed = stripAt(value);
+  const fromLink = /^(?:https?:\/\/)?(?:www\.)?instagram\.com\/([^/?#]+)/i.exec(trimmed);
+  const username = fromLink?.[1] ?? trimmed;
+  return `https://www.instagram.com/${encodeURIComponent(username)}/`;
+};
 
 /** Only http(s) links are allowed; bare domains get https://. */
 export const getWebsiteUrl = (url: string): string => {

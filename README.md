@@ -1,4 +1,4 @@
-# Наші у Європі
+# Наші. Хорватія
 
 A one-page catalog of services offered by Ukrainians in Split, Croatia and nearby towns (Kaštela, Solin, Trogir, Podstrana, Omiš).
 There is no backend: all data lives in a typed TypeScript file, and the site is built as a fully static export.
@@ -35,6 +35,17 @@ The value is inlined at build time, so rebuild after changing it.
 
 Import the repository on Vercel. The Next.js preset works without changes: with `output: 'export'`, the build produces static files only.
 
+### Link preview image
+
+`public/og.png` (1200×630) is the image Telegram, Viber and Facebook show when someone shares the site.
+Its source is `assets/og-image.svg`. After editing the SVG, re-render it with Chrome (macOS):
+
+```bash
+cd assets && printf '<html><body style="margin:0"><img src="og-image.svg" width="1200" height="630"></body></html>' > /tmp/og.html && cp og-image.svg /tmp/ && "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --user-data-dir=/tmp/og-profile --window-size=1200,630 --screenshot=../public/og.png file:///tmp/og.html
+```
+
+Provider pages use the provider's first photo instead. Telegram caches previews: after a deploy, send the link to `@WebpageBot` to refresh it.
+
 ## Adding a new provider
 
 1. **Get the person's consent first.** Agree on exactly which details and contacts they want published. They can ask to change or remove their card at any time.
@@ -44,11 +55,11 @@ Import the repository on Vercel. The Next.js preset works without changes: with 
 ```ts
 {
   id: 'nails-olena-split',          // unique, lowercase latin letters and dashes
-  name: 'Майстер Олена',             // person or business name
+  name: 'Студія Олена',             // person or business name
   categoryId: 'beauty',             // see src/entities/category/model/categories.const.ts
   locations: ['split', 'solin'],    // see src/entities/location/model/locations.const.ts
   description: 'Манікюр і педикюр з покриттям гель-лаком.', // 1–2 sentences, shown on the card
-  about: 'Довший текст для сторінки майстра.\n\nПорожній рядок — новий абзац.', // optional
+  about: 'Довший текст для сторінки послуги.\n\nПорожній рядок — новий абзац.', // optional
   photos: [                         // optional; the first photo is also the card cover
     { src: '/providers/nails-olena-split/1.jpg', alt: 'Манікюр з гель-лаком' },
     { src: '/providers/nails-olena-split/2.jpg', alt: 'Французький манікюр' },
@@ -84,8 +95,6 @@ The catalog card opens it.
 
 **Consent for photos:** publish only photos the provider owns and agreed to share. Photos showing clients' faces or other identifiable people need those people's consent too. If in doubt, ask the data-protection owner.
 
-`public/providers/placeholders/` contains synthetic example images used by the seed data; delete them once real photos are in place.
-
 **Available ids**
 
 - Categories: `beauty`, `health`, `repair`, `auto`, `kids`, `documents`, `delivery`, `food`, `media`, `pets`, `cleaning`, `other`
@@ -94,8 +103,6 @@ The catalog card opens it.
 To add a new town or category, extend the union type and the constants array in `src/entities/location` or `src/entities/category`.
 
 **Removing a provider:** delete their object from the array and their `public/providers/<id>/` folder, then redeploy. Because the site is static, the card and page disappear with the next deploy.
-
-> The seed data in the repository is synthetic (fake names, `+385 00 000 0000`-style numbers, `example_*` usernames). Replace it with real entries only when you have the provider's consent.
 
 ## Shareable filters
 

@@ -140,8 +140,10 @@
   border-radius: var(--radius-pill);
 }
 
+// pre-line keeps single line breaks from `about` (e.g. one service per line).
 .paragraph {
   max-width: var(--content-max);
+  white-space: pre-line;
 }
 
 .subTitle {

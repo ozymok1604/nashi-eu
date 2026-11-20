@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
-  <rect width="1200" height="900" fill="#e4e7ec"/>
-  <circle cx="730" cy="300" r="220" fill="#3d4655" opacity="0.12"/>
-  <circle cx="660" cy="640" r="300" fill="#3d4655" opacity="0.10"/>
-  <rect x="420" y="330" width="360" height="240" rx="36" fill="none" stroke="#3d4655" stroke-width="14" opacity="0.55"/>
-  <circle cx="530" cy="420" r="34" fill="#3d4655" opacity="0.55"/>
-  <path d="M440 550l110-100 80 70 60-50 90 80" fill="none" stroke="#3d4655" stroke-width="14" stroke-linejoin="round" opacity="0.55"/>
-  <text x="600" y="680" font-family="system-ui, sans-serif" font-size="40" text-anchor="middle" fill="#3d4655" opacity="0.7">Фото-приклад 8</text>
-</svg>

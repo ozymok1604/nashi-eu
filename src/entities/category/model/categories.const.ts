@@ -4,7 +4,7 @@ import type { Category } from './category.types';
 export const categories: readonly Category[] = [
   { id: 'beauty', label: 'Краса', icon: 'beauty' },
   { id: 'health', label: 'Здоров’я і масаж', icon: 'health' },
-  { id: 'repair', label: 'Ремонт і майстри', icon: 'repair' },
+  { id: 'repair', label: 'Ремонт і будівництво', icon: 'repair' },
   { id: 'auto', label: 'Авто', icon: 'auto' },
   { id: 'kids', label: 'Діти і навчання', icon: 'kids' },
   { id: 'documents', label: 'Переклад і документи', icon: 'documents' },

@@ -33,7 +33,8 @@ export async function generateMetadata({ params }: ProviderPageProps): Promise<M
       description: provider.description,
       locale: 'uk_UA',
       type: 'profile',
-      images: provider.photos?.[0] ? [provider.photos[0].src] : undefined,
+      // Provider's first photo; providers without photos fall back to the site image.
+      images: provider.photos?.[0] ? [provider.photos[0].src] : [siteConfig.ogImage],
     },
   };
 }

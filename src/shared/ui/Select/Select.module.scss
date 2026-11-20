@@ -36,20 +36,20 @@
   &:hover {
     border-color: var(--color-border-strong);
   }
+
+  // Focused by mouse/touch: no ring (see Select.tsx). Keyboard focus keeps the global ring.
+  &[data-pointer-focus]:focus-visible {
+    outline: none;
+  }
 }
 
 .withIcon {
   padding-left: var(--space-10);
 }
 
+// Applied filter: only a subtle cue (medium weight + accent icon), no persistent fill.
 .active {
   font-weight: var(--font-weight-medium);
-  background: var(--color-accent-soft);
-  border-color: var(--color-accent);
-
-  &:hover {
-    border-color: var(--color-accent);
-  }
 }
 
 .icon,

@@ -11,7 +11,7 @@ export const Footer = () => (
   <footer className={styles.footer}>
     <Container className={styles.inner}>
       <p className={styles.note}>
-        Майстрів і компанії додано до каталогу за їхньою згодою. Кожен може будь-коли попросити змінити або
+        Послуги додано до каталогу за згодою тих, хто їх надає. Кожен може будь-коли попросити змінити або
         видалити свою картку — просто напишіть нам у Telegram:{' '}
         <a href={getTelegramUrl(siteConfig.contactTelegram)} target="_blank" rel="noopener noreferrer">
           @{siteConfig.contactTelegram}

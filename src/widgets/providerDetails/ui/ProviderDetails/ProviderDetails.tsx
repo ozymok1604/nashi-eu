@@ -3,6 +3,7 @@ import { getLocationLabel } from '@entities/location';
 import { getAboutParagraphs, getProviderContactLinks, ProviderRating } from '@entities/provider';
 import type { Provider } from '@entities/provider';
 import { ShareButton } from '@features/shareLink';
+import { siteConfig } from '@shared/config';
 import { cn } from '@shared/lib';
 import { ButtonLink, Container, Gallery, Icon, Tag } from '@shared/ui';
 
@@ -80,7 +81,7 @@ export const ProviderDetails = ({ provider }: ProviderDetailsProps) => {
           {(aboutParagraphs.length > 0 || services.length > 0) && (
             <section aria-labelledby="about-title" className={styles.panel}>
               <h2 id="about-title" className={styles.sectionTitle}>
-                Про майстра
+                Про послугу
               </h2>
               {aboutParagraphs.map((paragraph) => (
                 <p key={paragraph} className={styles.paragraph}>
@@ -126,7 +127,7 @@ export const ProviderDetails = ({ provider }: ProviderDetailsProps) => {
             ) : (
               <p className={styles.hint}>Контакти поки не додані.</p>
             )}
-            <p className={styles.hint}>Напишіть, що знайшли контакт на «Наші у Європі» — так нам легше розвивати каталог.</p>
+            <p className={styles.hint}>Напишіть, що знайшли контакт на «{siteConfig.name}» — так нам легше розвивати каталог.</p>
             <ShareButton title={provider.name} className={styles.share} />
           </div>
         </aside>

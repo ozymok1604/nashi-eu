@@ -1,0 +1,23 @@
+<!-- Source of public/og.png (link preview image, 1200×630). Re-render after editing:
+     see README → "Link preview image". -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#1f5fbf"/>
+
+  <!-- Soft decorative shapes -->
+  <circle cx="1060" cy="120" r="260" fill="#ffffff" opacity="0.06"/>
+  <circle cx="1130" cy="560" r="190" fill="#ffffff" opacity="0.05"/>
+  <circle cx="985" cy="300" r="22" fill="#f5b83d"/>
+
+  <!-- Logo mark (same as the favicon) -->
+  <g transform="translate(80 80) scale(1.75)">
+    <rect width="64" height="64" rx="14" fill="#ffffff"/>
+    <path fill="#1f5fbf" d="M13 15h8v13h11V15h8v34h-8V36H21v13h-8z"/>
+    <circle cx="50" cy="44" r="5" fill="#f5b83d"/>
+  </g>
+
+  <g font-family="Inter, -apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif">
+    <text x="80" y="345" font-size="92" font-weight="700" fill="#ffffff" letter-spacing="-2">Наші<tspan fill="#f5b83d">.</tspan> Хорватія</text>
+    <text x="80" y="420" font-size="40" font-weight="500" fill="#ffffff" opacity="0.92">Послуги від українців у Спліті та околицях</text>
+    <text x="80" y="540" font-size="28" font-weight="500" fill="#c9dbf6">Спліт · Каштела · Солін · Трогір · Подстрана · Оміш</text>
+  </g>
+</svg>

@@ -22,7 +22,7 @@ const makeProvider = (overrides: Partial<Provider> & Pick<Provider, 'id' | 'name
 
 const nails = makeProvider({
   id: 'nails',
-  name: 'Майстер Олена',
+  name: 'Студія Олена',
   categoryId: 'beauty',
   locations: ['split', 'solin'],
   description: 'Манікюр і педикюр',
