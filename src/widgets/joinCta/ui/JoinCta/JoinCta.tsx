@@ -5,16 +5,17 @@ import { ButtonLink, Container } from '@shared/ui';
 import styles from './JoinCta.module.scss';
 
 export const JoinCta = () => (
-  <section aria-labelledby="join-title" className={styles.section}>
+  <section id={siteConfig.sectionIds.join} aria-labelledby="join-title" className={styles.section}>
     <Container>
       <div className={styles.box}>
         <div className={styles.content}>
           <h2 id="join-title" className={styles.title}>
-            Надаєте послуги? Додамо вас безкоштовно
+            Надаєте послуги? Додамо вашу картку
           </h2>
           <p className={styles.text}>
-            {siteConfig.listingOffer}, без договорів і прихованих платежів. Напишіть нам у Telegram: хто ви, які
-            послуги надаєте та в якому місті. Картку можна змінити або видалити будь-коли.
+            Розміщення {siteConfig.listingPrice}, дешевше, ніж один пост у чаті, але ваша картка не губиться серед
+            повідомлень і доступна в пошуку весь час. Без договорів і прихованих платежів, скасувати можна
+            будь-коли. Напишіть у Telegram: хто ви, які послуги надаєте та в якому місті.
           </p>
         </div>
         <ButtonLink

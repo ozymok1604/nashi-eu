@@ -2,6 +2,27 @@
 
 .section {
   padding-bottom: var(--space-12);
+  // Leave some air above the banner when jumped to via #join.
+  scroll-margin-top: var(--space-6);
+
+  // Short highlight after arriving from the header "Додати послугу" button.
+  &:target .box {
+    animation: arrive-highlight 1.6s ease-out 0.4s;
+  }
+}
+
+@keyframes arrive-highlight {
+  0% {
+    box-shadow: 0 0 0 0 var(--color-star);
+  }
+
+  30% {
+    box-shadow: 0 0 0 var(--space-2) var(--color-star);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
 }
 
 .box {

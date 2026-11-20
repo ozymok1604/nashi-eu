@@ -9,6 +9,8 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  // In-page links (e.g. header "Додати послугу" → #join) scroll smoothly.
+  scroll-behavior: smooth;
 }
 
 // Prevent the page from scrolling behind an open modal (photo viewer).
@@ -74,5 +76,10 @@ a {
     scroll-behavior: auto !important;
     transform: none !important;
     transition: none !important;
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
   }
 }
