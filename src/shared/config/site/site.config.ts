@@ -11,6 +11,13 @@ export const siteConfig = {
     catalog: 'catalog',
     join: 'join',
   },
+  /** Link preview image (public/og.png, source in assets/og-image.svg). */
+  ogImage: {
+    url: '/og.png',
+    width: 1200,
+    height: 630,
+    alt: 'Наші. Хорватія — послуги від українців у Спліті та околицях',
+  },
   /** Listing price shown in the "Надаєте послуги?" section. */
   listingPrice: '5 € на місяць',
 } as const;
