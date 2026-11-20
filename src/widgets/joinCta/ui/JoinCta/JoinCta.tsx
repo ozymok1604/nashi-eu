@@ -10,11 +10,11 @@ export const JoinCta = () => (
       <div className={styles.box}>
         <div className={styles.content}>
           <h2 id="join-title" className={styles.title}>
-            Надаєте послуги? Розмістимо вас у каталозі
+            Надаєте послуги? Додамо вас безкоштовно
           </h2>
           <p className={styles.text}>
-            Лише {siteConfig.listingPrice}, без договорів і прихованих платежів. Напишіть нам у Telegram: хто
-            ви, які послуги надаєте та в якому місті. Картку можна змінити або видалити будь-коли.
+            {siteConfig.listingOffer}, без договорів і прихованих платежів. Напишіть нам у Telegram: хто ви, які
+            послуги надаєте та в якому місті. Картку можна змінити або видалити будь-коли.
           </p>
         </div>
         <ButtonLink

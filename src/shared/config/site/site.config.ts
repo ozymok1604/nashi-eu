@@ -6,6 +6,6 @@ export const siteConfig = {
   description:
     'Каталог послуг від українців у Спліті, Каштелі, Соліні, Трогірі, Подстрані та Оміші: краса, ремонт, переклад, перевезення та інше.',
   contactTelegram: env.contactTelegram,
-  /** Listing price shown in the "Надаєте послуги?" section. */
-  listingPrice: '5 € на місяць',
+  /** Listing terms shown in the "Надаєте послуги?" section (free during launch). */
+  listingOffer: 'Для перших 20 майстрів розміщення безкоштовне',
 } as const;
