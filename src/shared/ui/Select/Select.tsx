@@ -1,4 +1,6 @@
-import type { ChangeEvent } from 'react';
+'use client';
+
+import type { ChangeEvent, FocusEvent, KeyboardEvent, PointerEvent } from 'react';
 
 import { cn } from '@shared/lib';
 
@@ -19,7 +21,7 @@ type SelectProps<T extends string> = {
   onChange: (value: T) => void;
   /** Decorative icon shown inside the control, on the left. */
   iconName?: IconName;
-  /** Highlights the control when a non-default value is selected. */
+  /** Marks (via the icon color) that a non-default value is selected. */
   active?: boolean;
   className?: string;
 };
@@ -41,6 +43,16 @@ export const Select = <T extends string>({
     }
   };
 
+  // Browsers show the focus ring on <select> even after a mouse/touch click. Mark pointer
+  // focus so CSS can hide the ring; keyboard focus (Tab, arrows) still shows it.
+  const markPointerFocus = (event: PointerEvent<HTMLSelectElement>) => {
+    event.currentTarget.dataset.pointerFocus = 'true';
+  };
+
+  const clearPointerFocus = (event: FocusEvent<HTMLSelectElement> | KeyboardEvent<HTMLSelectElement>) => {
+    delete event.currentTarget.dataset.pointerFocus;
+  };
+
   return (
     <div className={cn(styles.field, className)}>
       <label htmlFor={id} className={styles.label}>
@@ -52,6 +64,9 @@ export const Select = <T extends string>({
           id={id}
           value={value}
           onChange={handleChange}
+          onPointerDown={markPointerFocus}
+          onKeyDown={clearPointerFocus}
+          onBlur={clearPointerFocus}
           className={cn(styles.select, iconName && styles.withIcon, active && styles.active)}
         >
           {options.map((option) => (
