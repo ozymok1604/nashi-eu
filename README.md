@@ -1,4 +1,4 @@
-# Наші у Європі
+# Наші. Хорватія
 
 A one-page catalog of services offered by Ukrainians in Split, Croatia and nearby towns (Kaštela, Solin, Trogir, Podstrana, Omiš).
 There is no backend: all data lives in a typed TypeScript file, and the site is built as a fully static export.
@@ -34,6 +34,17 @@ The value is inlined at build time, so rebuild after changing it.
 ### Deploying to Vercel
 
 Import the repository on Vercel. The Next.js preset works without changes: with `output: 'export'`, the build produces static files only.
+
+### Link preview image
+
+`public/og.png` (1200×630) is the image Telegram, Viber and Facebook show when someone shares the site.
+Its source is `assets/og-image.svg`. After editing the SVG, re-render it with Chrome (macOS):
+
+```bash
+cd assets && printf '<html><body style="margin:0"><img src="og-image.svg" width="1200" height="630"></body></html>' > /tmp/og.html && cp og-image.svg /tmp/ && "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --user-data-dir=/tmp/og-profile --window-size=1200,630 --screenshot=../public/og.png file:///tmp/og.html
+```
+
+Provider pages use the provider's first photo instead. Telegram caches previews: after a deploy, send the link to `@WebpageBot` to refresh it.
 
 ## Adding a new provider
 
