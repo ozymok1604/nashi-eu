@@ -1,0 +1,45 @@
+@use '../../../../shared/styles/media';
+
+.section {
+  padding-bottom: var(--space-12);
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  align-items: flex-start;
+  padding: var(--space-8) var(--space-6);
+  color: var(--color-accent-contrast);
+  background: var(--color-accent);
+  border-radius: var(--radius-lg);
+
+  @include media.tablet {
+    flex-direction: row;
+    gap: var(--space-8);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-10);
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-width: var(--content-max);
+}
+
+.title {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.text {
+  opacity: 0.9;
+}
+
+.button {
+  flex-shrink: 0;
+}

@@ -1,0 +1,100 @@
+// Design tokens. Every color and size used in *.module.scss comes from here.
+:root {
+  color-scheme: light dark;
+
+  // Colors — light
+  --color-page: #f5f7fa; // page background behind cards
+  --color-bg: #ffffff; // cards, inputs, panels
+  --color-surface: #f6f7f9;
+  --color-text: #14171c;
+  --color-text-muted: #5a6370;
+  --color-border: #e3e6eb;
+  --color-border-strong: #c5cbd4;
+  --color-accent: #1f5fbf;
+  --color-accent-hover: #194f9f;
+  --color-accent-soft: #edf3fc;
+  --color-accent-contrast: #ffffff;
+  --color-accent-muted: #c9dbf6; // borders/dividers on accent-soft surfaces
+  --color-star: #d98a04;
+  --color-overlay: rgb(8 10 14 / 92%); // photo viewer backdrop (same in both themes)
+  --color-on-overlay: #ffffff;
+  --color-on-overlay-muted: rgb(255 255 255 / 72%);
+  --color-on-overlay-control: rgb(8 10 14 / 55%); // readable over light and dark photos
+  --color-on-overlay-control-hover: rgb(8 10 14 / 75%);
+  --color-on-overlay-control-border: rgb(255 255 255 / 28%);
+  --color-photo-badge: rgb(8 10 14 / 64%);
+  --color-focus: var(--color-accent);
+
+  // Elevation (soft, used sparingly)
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / 4%);
+  --shadow-md: 0 4px 16px rgb(16 24 40 / 6%);
+  --shadow-lg: 0 12px 32px rgb(16 24 40 / 10%);
+
+  // Typography
+  --font-family-base:
+    var(--font-inter), system-ui, -apple-system, 'Segoe UI', roboto, 'Helvetica Neue', arial, sans-serif;
+  --font-size-xs: 0.8125rem;
+  --font-size-sm: 0.9375rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.375rem;
+  --font-size-display: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --line-height-tight: 1.25;
+  --line-height-base: 1.55;
+
+  // Spacing (4px scale)
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  // Shape and sizing
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --badge-size: 2.5rem;
+  --radius-pill: 999px;
+  --border-width: 1px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+  --control-height: 2.75rem; // 44px minimum tap target
+  --icon-size-sm: 1rem;
+  --icon-size-md: 1.25rem;
+  --container-max: 72rem;
+  --content-max: 40rem;
+
+  // Motion
+  --transition-fast: 150ms ease;
+  --transition-base: 200ms ease;
+  --lift: -2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-page: #0b0e12;
+    --color-bg: #141920;
+    --color-surface: #1a2028;
+    --color-text: #e8eaed;
+    --color-text-muted: #9ba4b0;
+    --color-border: #272c34;
+    --color-border-strong: #3a414c;
+    --color-accent: #7eaaf5;
+    --color-accent-hover: #9cbef8;
+    --color-accent-soft: #18233a;
+    --color-accent-contrast: #0b0e12;
+    --color-accent-muted: #263655;
+    --color-star: #f5b83d;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%);
+    --shadow-md: 0 4px 16px rgb(0 0 0 / 35%);
+    --shadow-lg: 0 12px 32px rgb(0 0 0 / 45%);
+  }
+}

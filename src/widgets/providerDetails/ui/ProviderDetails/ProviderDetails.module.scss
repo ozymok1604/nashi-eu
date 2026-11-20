@@ -1,0 +1,217 @@
+@use '../../../../shared/styles/media';
+
+.page {
+  padding-top: var(--space-4);
+
+  @include media.tablet {
+    padding-top: var(--space-6);
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+  padding-bottom: var(--space-8);
+
+  @include media.desktop {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+    gap: var(--space-6);
+    padding-bottom: var(--space-12);
+  }
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+
+  @include media.tablet {
+    padding: var(--space-6);
+  }
+}
+
+.intro {
+  gap: var(--space-2);
+}
+
+.introHeader {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  margin-bottom: var(--space-1);
+}
+
+.badge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--badge-size);
+  height: var(--badge-size);
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-md);
+}
+
+.category {
+  color: var(--color-accent);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.title {
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+  letter-spacing: -0.02em;
+}
+
+.lead {
+  max-width: var(--content-max);
+  margin-top: var(--space-2);
+  font-size: var(--font-size-lg);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-4);
+  border-top: var(--border-width) solid var(--color-border);
+
+  @include media.tablet {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.fact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+
+  dt {
+    display: inline-flex;
+    gap: var(--space-1);
+    align-items: center;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-xs);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--font-size-sm);
+  }
+}
+
+.strong {
+  font-weight: var(--font-weight-semibold);
+}
+
+.sectionTitle {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.count {
+  padding: 0 var(--space-2);
+  color: var(--color-accent);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-pill);
+}
+
+.paragraph {
+  max-width: var(--content-max);
+}
+
+.subTitle {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.aside {
+  @include media.desktop {
+    position: sticky;
+    top: calc(var(--control-height) + var(--space-3) + var(--space-6));
+  }
+}
+
+.contactPanel {
+  gap: var(--space-4);
+}
+
+.contactList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.contactButton {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.hint {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}
+
+.share {
+  align-self: flex-start;
+  margin-left: calc(var(--space-4) * -1);
+}
+
+// Phone/tablet: contacts always within thumb reach. Sticks to the viewport bottom
+// while the article is on screen, then rests above the footer.
+.bottomBar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: var(--space-3) 0 calc(var(--space-3) + env(safe-area-inset-bottom));
+  background: var(--color-bg);
+  border-top: var(--border-width) solid var(--color-border);
+  box-shadow: var(--shadow-md);
+
+  @include media.desktop {
+    display: none;
+  }
+}
+
+.bottomBarInner {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.bottomBarButton {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 var(--space-2);
+}

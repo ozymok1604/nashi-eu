@@ -1,0 +1,28 @@
+.footer {
+  padding: var(--space-8) 0 var(--space-10);
+  background: var(--color-bg);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.note {
+  max-width: var(--content-max);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+
+  a {
+    display: inline-block;
+    padding: var(--space-3) 0;
+    margin: calc(var(--space-3) * -1) 0;
+  }
+}
+
+.copy {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+}

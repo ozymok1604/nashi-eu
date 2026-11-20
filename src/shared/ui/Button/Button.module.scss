@@ -1,0 +1,61 @@
+.button {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height);
+  padding: 0 var(--space-4);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.primary {
+  color: var(--color-accent-contrast);
+  background: var(--color-accent);
+
+  &:hover {
+    background: var(--color-accent-hover);
+  }
+}
+
+.secondary {
+  color: var(--color-text);
+  background: var(--color-bg);
+  border-color: var(--color-border);
+
+  &:hover {
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent-muted);
+  }
+}
+
+// Text-like button for low-emphasis actions.
+.ghost {
+  color: var(--color-accent);
+  background: transparent;
+
+  &:hover {
+    background: var(--color-accent-soft);
+  }
+}
+
+// For use on an accent-colored background.
+.inverse {
+  color: var(--color-accent);
+  background: var(--color-accent-contrast);
+
+  &:hover {
+    background: var(--color-accent-soft);
+  }
+}
