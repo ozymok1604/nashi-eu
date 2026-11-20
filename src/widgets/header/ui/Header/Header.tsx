@@ -16,7 +16,7 @@ type Stat = {
 const stats: Stat[] = [
   {
     icon: 'users',
-    text: `${providers.length} ${pluralizeUk(providers.length, ['майстер', 'майстри', 'майстрів'])}`,
+    text: `${providers.length} ${pluralizeUk(providers.length, ['послуга', 'послуги', 'послуг'])}`,
   },
   {
     icon: 'mapPin',

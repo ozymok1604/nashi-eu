@@ -2,7 +2,7 @@ import { env } from '../env/env.config';
 
 export const siteConfig = {
   name: 'Наші у Європі',
-  subtitle: 'Українські майстри та послуги в Спліті й околицях',
+  subtitle: 'Послуги від українців у Спліті й околицях',
   description:
     'Каталог послуг від українців у Спліті, Каштелі, Соліні, Трогірі, Подстрані та Оміші: краса, ремонт, переклад, перевезення та інше.',
   contactTelegram: env.contactTelegram,

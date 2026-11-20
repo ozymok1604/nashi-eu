@@ -80,7 +80,7 @@ export const ProviderDetails = ({ provider }: ProviderDetailsProps) => {
           {(aboutParagraphs.length > 0 || services.length > 0) && (
             <section aria-labelledby="about-title" className={styles.panel}>
               <h2 id="about-title" className={styles.sectionTitle}>
-                Про майстра
+                Про послугу
               </h2>
               {aboutParagraphs.map((paragraph) => (
                 <p key={paragraph} className={styles.paragraph}>
