@@ -18,6 +18,4 @@ export const siteConfig = {
     height: 630,
     alt: 'Наші. Хорватія — послуги від українців у Спліті, Загребі та околицях',
   },
-  /** Listing price shown in the "Надаєте послуги?" section. */
-  listingPrice: '5 € на місяць',
 } as const;
