@@ -3,8 +3,8 @@ import { getLocationLabel } from '@entities/location';
 import { getAboutParagraphs, getProviderContactLinks, ProviderRating } from '@entities/provider';
 import type { Provider } from '@entities/provider';
 import { ShareButton } from '@features/shareLink';
-import { siteConfig } from '@shared/config';
-import { cn } from '@shared/lib';
+import { ANALYTICS_EVENT, siteConfig } from '@shared/config';
+import { analyticsAttributes, cn } from '@shared/lib';
 import { ButtonLink, Container, Gallery, Icon, Tag } from '@shared/ui';
 
 import styles from './ProviderDetails.module.scss';
@@ -119,6 +119,11 @@ export const ProviderDetails = ({ provider }: ProviderDetailsProps) => {
                     variant={index === 0 ? 'primary' : 'secondary'}
                     iconName={link.icon}
                     className={styles.contactButton}
+                    {...analyticsAttributes(ANALYTICS_EVENT.contactClick, {
+                      provider: provider.id,
+                      type: link.key,
+                      place: 'page',
+                    })}
                   >
                     {link.label}
                   </ButtonLink>
@@ -128,7 +133,11 @@ export const ProviderDetails = ({ provider }: ProviderDetailsProps) => {
               <p className={styles.hint}>Контакти поки не додані.</p>
             )}
             <p className={styles.hint}>Напишіть, що знайшли контакт на «{siteConfig.name}» — так нам легше розвивати каталог.</p>
-            <ShareButton title={provider.name} className={styles.share} />
+            <ShareButton
+              title={provider.name}
+              className={styles.share}
+              analytics={analyticsAttributes(ANALYTICS_EVENT.shareClick, { provider: provider.id })}
+            />
           </div>
         </aside>
       </Container>
@@ -144,6 +153,11 @@ export const ProviderDetails = ({ provider }: ProviderDetailsProps) => {
                 variant={index === 0 ? 'primary' : 'secondary'}
                 iconName={link.icon}
                 className={styles.bottomBarButton}
+                {...analyticsAttributes(ANALYTICS_EVENT.contactClick, {
+                  provider: provider.id,
+                  type: link.key,
+                  place: 'bottom-bar',
+                })}
               >
                 {link.label}
               </ButtonLink>

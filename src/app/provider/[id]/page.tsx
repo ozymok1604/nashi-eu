@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
-import { getProviderById, providers } from '@entities/provider';
+import { getCategory } from '@entities/category';
+import { getLocationLabel } from '@entities/location';
+import { getProviderById, getProviderPath, providers } from '@entities/provider';
+import type { Provider } from '@entities/provider';
 import { siteConfig } from '@shared/config';
 import { Footer } from '@widgets/footer';
 import { ProviderDetails, ProviderTopBar } from '@widgets/providerDetails';
@@ -12,6 +15,23 @@ type ProviderPageProps = {
 
 // Static export: one HTML page per provider, nothing else.
 export const dynamicParams = false;
+
+/** More than this many towns is shortened to "<first town> та околиці" to keep titles short. */
+const MAX_TOWNS_IN_TITLE = 2;
+
+/**
+ * Search-friendly title: "Name — Category, Town | Site", e.g.
+ * "Хорватська мова з нуля — Діти і навчання, Спліт | Наші. Хорватія".
+ */
+const buildProviderTitle = (provider: Provider): string => {
+  const towns = provider.locations.map(getLocationLabel);
+  const townsText =
+    towns.length > MAX_TOWNS_IN_TITLE ? `${towns[0]} та околиці` : towns.join(', ');
+  // "Інше" says nothing to search engines, so only the town is used for it.
+  const context =
+    provider.categoryId === 'other' ? townsText : `${getCategory(provider.categoryId).label}, ${townsText}`;
+  return `${provider.name} — ${context} | ${siteConfig.name}`;
+};
 
 export function generateStaticParams() {
   return providers.map((provider) => ({ id: provider.id }));
@@ -24,10 +44,11 @@ export async function generateMetadata({ params }: ProviderPageProps): Promise<M
     return {};
   }
 
-  const title = `${provider.name} — ${siteConfig.name}`;
+  const title = buildProviderTitle(provider);
   return {
     title,
     description: provider.description,
+    alternates: { canonical: getProviderPath(provider.id) },
     openGraph: {
       title,
       description: provider.description,

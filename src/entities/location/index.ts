@@ -1,3 +1,3 @@
-export { getLocationLabel, isLocationId } from './lib/location.util';
-export type { Location, LocationId } from './model/location.types';
-export { locations } from './model/locations.const';
+export { getLocationLabel, getPlaceTowns, getRegion, isLocationId, isRegionId } from './lib/location.util';
+export type { Location, LocationId, Place, Region, RegionId } from './model/location.types';
+export { locations, regions } from './model/locations.const';

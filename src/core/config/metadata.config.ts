@@ -6,6 +6,9 @@ export const siteMetadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
   title: `${siteConfig.name} — ${siteConfig.subtitle}`,
   description: siteConfig.description,
+  // Filtered views (/?q=…) point search engines to the main catalog URL.
+  alternates: { canonical: '/' },
+  verification: env.googleSiteVerification ? { google: env.googleSiteVerification } : undefined,
   openGraph: {
     title: siteConfig.name,
     description: siteConfig.subtitle,

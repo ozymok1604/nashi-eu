@@ -26,7 +26,9 @@ npm run build   # static site in ./out
 | Variable | Purpose | Default |
 | --- | --- | --- |
 | `NEXT_PUBLIC_CONTACT_TELEGRAM` | Telegram username (without `@`) for the "Надаєте послуги?" section and the footer | `example_admin` |
-| `NEXT_PUBLIC_SITE_URL` | Absolute site URL for link previews (Open Graph images). On Vercel the production domain is used automatically if this is not set | `http://localhost:3000` |
+| `NEXT_PUBLIC_SITE_URL` | Absolute site URL for link previews, canonical URLs and the sitemap. On Vercel the production domain is used automatically if this is not set | `http://localhost:3000` |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console "HTML tag" verification code (only the `content` value). Optional | — |
+| `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami Cloud website ID for analytics. Set to an empty value to turn analytics off | the project's ID (in `env.config.ts`) |
 
 Set it in `.env.local` for local development, and under **Project Settings → Environment Variables** on Vercel.
 The value is inlined at build time, so rebuild after changing it.
@@ -34,6 +36,37 @@ The value is inlined at build time, so rebuild after changing it.
 ### Deploying to Vercel
 
 Import the repository on Vercel. The Next.js preset works without changes: with `output: 'export'`, the build produces static files only.
+
+### Analytics (Umami)
+
+[Umami Cloud](https://cloud.umami.is) counts page views and button clicks — no cookies, no personal data, so no consent banner is needed.
+The script loads only on the production domain (not on `localhost` or preview deployments).
+
+Tracked click events (names in `src/shared/config/analytics/analytics.config.ts`):
+
+| Event | Where | Data |
+| --- | --- | --- |
+| `contact-click` | contact buttons on cards and provider pages | `provider` (id), `type` (telegram, whatsapp, phone, instagram, website), `place` (card, page, bottom-bar) |
+| `share-click` | "Поділитися" on a provider page | `provider` |
+| `add-service-click` | header "Додати послугу" | — |
+| `join-telegram-click` | "Написати в Telegram" in the join banner | — |
+| `footer-telegram-click` | Telegram link in the footer | — |
+
+In Umami open **Events**, then click an event to break it down by `provider` or `type`. To track another button, spread
+`analyticsAttributes(ANALYTICS_EVENT.…, { … })` onto it.
+
+### Google Search
+
+The build generates `/sitemap.xml` (home + every provider page) and `/robots.txt`, and sets canonical URLs
+(filtered links like `/?q=…` point to `/`). To get the site into Google:
+
+1. Open [Google Search Console](https://search.google.com/search-console) → **Add property** → **URL prefix** → enter the production URL (e.g. `https://nashi-eu.vercel.app/`).
+2. Choose **HTML tag** verification and copy only the `content="…"` value.
+3. On Vercel add `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` (type **Config**) with that value, redeploy, then click **Verify** in Search Console.
+4. In Search Console → **Sitemaps**, submit `sitemap.xml`.
+5. Optional: **URL inspection** → paste the home URL → **Request indexing**.
+
+Indexing usually takes from a few days to a few weeks. When you move to your own domain, add it as a new property and submit the sitemap again.
 
 ### Link preview image
 
@@ -98,9 +131,16 @@ The catalog card opens it.
 **Available ids**
 
 - Categories: `beauty`, `health`, `repair`, `auto`, `kids`, `documents`, `delivery`, `food`, `media`, `pets`, `cleaning`, `other`
-- Locations: `split`, `kastela`, `solin`, `trogir`, `podstrana`, `omis`
+- Locations, Split region: `split`, `kastela`, `solin`, `trogir`, `podstrana`, `omis`
+- Locations, Zagreb region: `zagreb`, `velika-gorica`, `samobor`, `zapresic`, `sveta-nedelja`, `dugo-selo`
 
-To add a new town or category, extend the union type and the constants array in `src/entities/location` or `src/entities/category`.
+**Regions.** Towns are grouped into regions (`regions` in `src/entities/location/model/locations.const.ts`).
+In the city dropdown each region is a group headed by its main city: choosing "Спліт і всі околиці" shows providers
+from every town of that region; choosing a single town shows only that town.
+
+To add a town: add its id to `LocationId` (`location.types.ts`), its label to `locations`, and the id to its region's `towns`.
+To add a region (e.g. Rijeka): add `RegionId`, its towns, and a `regions` entry — it appears in the dropdown and the header automatically.
+New categories: extend the union type and the constants array in `src/entities/category`.
 
 **Removing a provider:** delete their object from the array and their `public/providers/<id>/` folder, then redeploy. Because the site is static, the card and page disappear with the next deploy.
 
@@ -109,7 +149,8 @@ To add a new town or category, extend the union type and the constants array in 
 Search, category, city and sort are stored in the URL, so a filtered view can be shared as a link:
 
 ```
-/?q=манікюр&category=beauty&city=split&sort=newest
+/?q=манікюр&category=beauty&region=zagreb&sort=newest   # whole Zagreb region
+/?city=samobor                                          # a single town
 ```
 
 Default values are left out of the URL. Unknown values are ignored.

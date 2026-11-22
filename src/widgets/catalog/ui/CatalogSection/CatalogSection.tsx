@@ -11,7 +11,7 @@ export const CatalogSection = () => {
 
   // Clears search, category and city; the chosen sort order is kept.
   const handleReset = useCallback(
-    () => updateFilters({ query: '', categoryId: null, locationId: null }),
+    () => updateFilters({ query: '', categoryId: null, place: null }),
     [updateFilters],
   );
 

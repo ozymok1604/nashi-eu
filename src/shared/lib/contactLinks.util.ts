@@ -1,7 +1,22 @@
 const stripAt = (value: string): string => value.trim().replace(/^@/, '');
 
-export const getTelegramUrl = (username: string): string =>
-  `https://t.me/${encodeURIComponent(stripAt(username))}`;
+/** Group/channel invite codes: "+AbC123" or "joinchat/AbC123". */
+const TELEGRAM_INVITE = /^(?:\+|joinchat\/)[\w-]+$/;
+
+/**
+ * Accepts a username ("name", "@name"), a profile link ("https://t.me/name")
+ * or a group invite link ("https://t.me/+AbC123").
+ */
+export const getTelegramUrl = (value: string): string => {
+  const trimmed = stripAt(value);
+  const fromLink = /^(?:https?:\/\/)?(?:www\.)?(?:t\.me|telegram\.me)\/([^?#]+)/i.exec(trimmed);
+  const path = (fromLink?.[1] ?? trimmed).replace(/\/+$/, '');
+
+  if (TELEGRAM_INVITE.test(path)) {
+    return `https://t.me/${path}`;
+  }
+  return `https://t.me/${encodeURIComponent(path)}`;
+};
 
 export const getWhatsappUrl = (phone: string): string => `https://wa.me/${phone.replace(/\D/g, '')}`;
 

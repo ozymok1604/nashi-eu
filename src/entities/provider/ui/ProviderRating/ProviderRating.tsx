@@ -9,10 +9,10 @@ type ProviderRatingProps = Pick<Provider, 'rating' | 'reviewsCount'> & {
   size?: 'md' | 'lg';
 };
 
-/** "★ 4.8 (23 відгуки)" or "Ще немає оцінок". */
+/** "★ 4.8 (23 відгуки)"; nothing is shown when the provider has no rating yet. */
 export const ProviderRating = ({ rating, reviewsCount, size = 'md' }: ProviderRatingProps) => {
   if (rating === undefined) {
-    return <p className={cn(styles.rating, styles[size], styles.muted)}>Ще немає оцінок</p>;
+    return null;
   }
 
   return (

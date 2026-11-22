@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 
+import type { analyticsAttributes } from '@shared/lib';
 import { Button } from '@shared/ui';
 
 const COPIED_RESET_MS = 2000;
@@ -9,10 +10,12 @@ const COPIED_RESET_MS = 2000;
 type ShareButtonProps = {
   title: string;
   className?: string;
+  /** Analytics data attributes (from `analyticsAttributes`), spread onto the button. */
+  analytics?: ReturnType<typeof analyticsAttributes>;
 };
 
 /** Native share sheet on phones; copies the link elsewhere. */
-export const ShareButton = ({ title, className }: ShareButtonProps) => {
+export const ShareButton = ({ title, className, analytics }: ShareButtonProps) => {
   const [copied, setCopied] = useState(false);
 
   const handleShare = async () => {
@@ -37,7 +40,13 @@ export const ShareButton = ({ title, className }: ShareButtonProps) => {
   };
 
   return (
-    <Button variant="ghost" iconName={copied ? 'check' : 'share'} onClick={handleShare} className={className}>
+    <Button
+      variant="ghost"
+      iconName={copied ? 'check' : 'share'}
+      onClick={handleShare}
+      className={className}
+      {...analytics}
+    >
       <span aria-live="polite">{copied ? 'Посилання скопійовано' : 'Поділитися'}</span>
     </Button>
   );

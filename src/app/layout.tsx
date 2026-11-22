@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { inter, siteMetadata, siteViewport } from '@core';
+import { inter, siteMetadata, siteViewport, UmamiScript } from '@core';
 
 export const metadata = siteMetadata;
 export const viewport = siteViewport;
@@ -13,7 +13,10 @@ type RootLayoutProps = {
 export default function RootLayout({ children }: RootLayoutProps) {
   return (
     <html lang="uk" className={inter.variable}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <UmamiScript />
+      </body>
     </html>
   );
 }

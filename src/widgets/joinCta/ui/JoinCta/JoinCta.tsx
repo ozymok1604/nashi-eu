@@ -1,5 +1,5 @@
-import { siteConfig } from '@shared/config';
-import { getTelegramUrl } from '@shared/lib';
+import { ANALYTICS_EVENT, siteConfig } from '@shared/config';
+import { analyticsAttributes, getTelegramUrl } from '@shared/lib';
 import { ButtonLink, Container } from '@shared/ui';
 
 import styles from './JoinCta.module.scss';
@@ -24,6 +24,7 @@ export const JoinCta = () => (
           variant="inverse"
           iconName="telegram"
           className={styles.button}
+          {...analyticsAttributes(ANALYTICS_EVENT.joinTelegramClick)}
         >
           Написати в Telegram
         </ButtonLink>

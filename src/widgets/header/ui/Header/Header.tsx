@@ -1,8 +1,8 @@
 import { categories } from '@entities/category';
-import { locations } from '@entities/location';
+import { getLocationLabel, locations, regions } from '@entities/location';
 import { providers } from '@entities/provider';
-import { siteConfig } from '@shared/config';
-import { pluralizeUk } from '@shared/lib';
+import { ANALYTICS_EVENT, siteConfig } from '@shared/config';
+import { analyticsAttributes, pluralizeUk } from '@shared/lib';
 import type { IconName } from '@shared/ui';
 import { ButtonLink, Container, Icon } from '@shared/ui';
 
@@ -12,6 +12,9 @@ type Stat = {
   icon: IconName;
   text: string;
 };
+
+// Main cities of all regions, e.g. "Спліт · Загреб · Хорватія".
+const regionBadge = [...regions.map((region) => getLocationLabel(region.mainTown)), 'Хорватія'].join(' · ');
 
 const stats: Stat[] = [
   {
@@ -37,13 +40,14 @@ export const Header = () => (
       <div className={styles.topRow}>
         <p className={styles.region}>
           <span className={styles.flag} aria-hidden="true" />
-          <span className={styles.regionText}>Спліт і околиці · Хорватія</span>
+          <span className={styles.regionText}>{regionBadge}</span>
         </p>
         <ButtonLink
           href={`#${siteConfig.sectionIds.join}`}
           iconName="plus"
           className={styles.addButton}
           aria-label="Додати послугу"
+          {...analyticsAttributes(ANALYTICS_EVENT.addServiceClick)}
         >
           Додати<span className={styles.addButtonExtra}> послугу</span>
         </ButtonLink>
