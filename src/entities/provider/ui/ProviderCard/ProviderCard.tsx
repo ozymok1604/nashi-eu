@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
+import { ANALYTICS_EVENT } from '@shared/config';
+import { analyticsAttributes } from '@shared/lib';
 import type { IconName } from '@shared/ui';
 import { ButtonLink, Icon, Tag } from '@shared/ui';
 
@@ -106,6 +108,11 @@ export const ProviderCard = ({ provider, categoryLabel, categoryIcon, locationLa
                   variant="secondary"
                   iconName={link.icon}
                   aria-label={`${link.label} — ${provider.name}`}
+                  {...analyticsAttributes(ANALYTICS_EVENT.contactClick, {
+                    provider: provider.id,
+                    type: link.key,
+                    place: 'card',
+                  })}
                 >
                   {link.label}
                 </ButtonLink>

@@ -1,3 +1,4 @@
+export { analyticsAttributes } from './analytics.util';
 export { cn } from './classNames.util';
 export {
   getInstagramUrl,
