@@ -27,7 +27,7 @@ npm run build   # static site in ./out
 | --- | --- | --- |
 | `NEXT_PUBLIC_CONTACT_TELEGRAM` | Telegram username (without `@`) for the "Надаєте послуги?" section and the footer | `example_admin` |
 | `NEXT_PUBLIC_SITE_URL` | Absolute site URL for link previews, canonical URLs and the sitemap. On Vercel the production domain is used automatically if this is not set | `http://localhost:3000` |
-| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console "HTML tag" verification code (only the `content` value). Optional | — |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console "HTML tag" verification code (only the `content` value). Set to an empty value to remove the tag | the project's code (in `env.config.ts`) |
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami Cloud website ID for analytics. Set to an empty value to turn analytics off | the project's ID (in `env.config.ts`) |
 
 Set it in `.env.local` for local development, and under **Project Settings → Environment Variables** on Vercel.

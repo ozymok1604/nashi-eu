@@ -16,8 +16,12 @@ export const env = {
   contactTelegram: process.env.NEXT_PUBLIC_CONTACT_TELEGRAM || 'example_admin',
   /** Absolute site URL, used for link previews (Open Graph), canonical URLs and the sitemap. */
   siteUrl: resolveSiteUrl(),
-  /** Google Search Console "HTML tag" verification code (the `content` value only). Optional. */
-  googleSiteVerification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+  /**
+   * Google Search Console "HTML tag" verification code (the `content` value only; public by design).
+   * Set the env var to an empty value to remove the tag.
+   */
+  googleSiteVerification:
+    (process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ?? 'tytcoOLJh6NB0RZLI7F4edsFvrptPVBst-Xzg0OO6Fk') || undefined,
   /**
    * Umami Cloud website ID (public — it is visible in the page source anyway). Set the env var to an
    * empty value to disable analytics.
