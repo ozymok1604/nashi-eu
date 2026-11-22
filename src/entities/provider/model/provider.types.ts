@@ -2,7 +2,7 @@ import type { CategoryId } from '@entities/category';
 import type { LocationId } from '@entities/location';
 
 export type ProviderContacts = {
-  /** Telegram username without @ */
+  /** Telegram username ("name" or "@name"), profile link, or group invite link ("https://t.me/+AbC123") */
   telegram?: string;
   /** Phone number in international format, e.g. "+385 00 000 0000" */
   whatsapp?: string;
@@ -51,6 +51,7 @@ export type ProviderSort = 'rating' | 'reviews' | 'newest' | 'name';
 export type ProviderFilters = {
   query: string;
   categoryId: CategoryId | null;
-  locationId: LocationId | null;
+  /** Towns to match (a provider working in any of them matches); null = all towns. */
+  locationIds: readonly LocationId[] | null;
   sort: ProviderSort;
 };

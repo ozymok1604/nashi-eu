@@ -62,7 +62,16 @@ const delivery = makeProvider({
 const all = [nails, massage, auto, delivery];
 const ids = (list: Provider[]) => list.map((provider) => provider.id);
 
-const noFilters: ProviderFilters = { query: '', categoryId: null, locationId: null, sort: 'rating' };
+// Only used by the region test, so the shared `all` list and its sort expectations stay unchanged.
+const zagreb = makeProvider({
+  id: 'zagreb',
+  name: 'Віра',
+  categoryId: 'documents',
+  locations: ['zagreb'],
+  description: 'Переклад документів',
+});
+
+const noFilters: ProviderFilters = { query: '', categoryId: null, locationIds: null, sort: 'rating' };
 
 describe('normalizeSearchText', () => {
   it('lowercases, trims, collapses spaces and unifies apostrophes', () => {
@@ -96,16 +105,26 @@ describe('filterProviders', () => {
     assert.deepEqual(ids(filterProviders(all, { ...noFilters, categoryId: 'health' })), ['massage']);
   });
 
-  it('filters by location', () => {
-    assert.deepEqual(ids(filterProviders(all, { ...noFilters, locationId: 'solin' })), ['nails', 'auto']);
+  it('filters by a single town', () => {
+    assert.deepEqual(ids(filterProviders(all, { ...noFilters, locationIds: ['solin'] })), ['nails', 'auto']);
+  });
+
+  it('filters by several towns (a region): any matching town counts', () => {
+    assert.deepEqual(
+      ids(filterProviders(all, { ...noFilters, locationIds: ['podstrana', 'solin'] })),
+      ['nails', 'massage', 'auto'],
+    );
+    assert.deepEqual(ids(filterProviders([...all, zagreb], { ...noFilters, locationIds: ['zagreb', 'samobor'] })), [
+      'zagreb',
+    ]);
   });
 
   it('combines query, category and location', () => {
     assert.deepEqual(
-      ids(filterProviders(all, { query: 'манікюр', categoryId: 'beauty', locationId: 'solin' })),
+      ids(filterProviders(all, { query: 'манікюр', categoryId: 'beauty', locationIds: ['solin'] })),
       ['nails'],
     );
-    assert.deepEqual(ids(filterProviders(all, { query: 'манікюр', categoryId: 'auto', locationId: null })), []);
+    assert.deepEqual(ids(filterProviders(all, { query: 'манікюр', categoryId: 'auto', locationIds: null })), []);
   });
 });
 
@@ -136,7 +155,7 @@ describe('sortProviders', () => {
 describe('filterAndSortProviders', () => {
   it('filters then sorts', () => {
     assert.deepEqual(
-      ids(filterAndSortProviders(all, { ...noFilters, locationId: 'solin', sort: 'newest' })),
+      ids(filterAndSortProviders(all, { ...noFilters, locationIds: ['solin'], sort: 'newest' })),
       ['auto', 'nails'],
     );
   });

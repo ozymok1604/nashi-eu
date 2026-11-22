@@ -25,12 +25,12 @@ export const matchesQuery = (provider: Provider, query: string): boolean => {
 
 export const filterProviders = (
   providers: readonly Provider[],
-  { query, categoryId, locationId }: Omit<ProviderFilters, 'sort'>,
+  { query, categoryId, locationIds }: Omit<ProviderFilters, 'sort'>,
 ): Provider[] =>
   providers.filter(
     (provider) =>
       (categoryId === null || provider.categoryId === categoryId) &&
-      (locationId === null || provider.locations.includes(locationId)) &&
+      (locationIds === null || provider.locations.some((town) => locationIds.includes(town))) &&
       matchesQuery(provider, query),
   );
 

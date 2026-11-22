@@ -3,9 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
-import type { ProviderFilters } from '@entities/provider';
-
 import { parseCatalogParams, serializeCatalogParams } from './catalogParams.util';
+import type { CatalogFilters } from './catalogParams.util';
 
 /** Catalog filters stored in URL search params, so a filtered view can be shared as a link. */
 export const useCatalogParams = () => {
@@ -23,7 +22,7 @@ export const useCatalogParams = () => {
   }, [filters]);
 
   const updateFilters = useCallback(
-    (patch: Partial<ProviderFilters>) => {
+    (patch: Partial<CatalogFilters>) => {
       const next = { ...latestRef.current, ...patch };
       latestRef.current = next;
 
