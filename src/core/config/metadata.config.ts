@@ -11,6 +11,7 @@ export const siteMetadata: Metadata = {
   verification: env.googleSiteVerification ? { google: env.googleSiteVerification } : undefined,
   openGraph: {
     title: siteConfig.name,
+    siteName: siteConfig.name,
     description: siteConfig.subtitle,
     locale: 'uk_UA',
     type: 'website',

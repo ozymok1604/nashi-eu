@@ -3,6 +3,7 @@ export { Container } from './Container/Container';
 export { Gallery } from './Gallery/Gallery';
 export type { GalleryPhoto } from './Gallery/Gallery';
 export { Icon } from './Icon/Icon';
+export { JsonLd } from './JsonLd/JsonLd';
 export type { IconName } from './Icon/icons';
 export { Select } from './Select/Select';
 export type { SelectItem, SelectOption, SelectOptionGroup } from './Select/Select';

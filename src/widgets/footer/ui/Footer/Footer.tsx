@@ -1,3 +1,6 @@
+import Link from 'next/link';
+
+import { getLandingNavigation } from '@entities/landing';
 import { ANALYTICS_EVENT, siteConfig } from '@shared/config';
 import { analyticsAttributes, getTelegramUrl } from '@shared/lib';
 import { Container } from '@shared/ui';
@@ -6,10 +9,26 @@ import styles from './Footer.module.scss';
 
 // Evaluated once at build time (static export).
 const CURRENT_YEAR = new Date().getFullYear();
+// Town and category pages; on every page so search engines find them.
+const NAVIGATION = getLandingNavigation().filter((group) => group.links.length > 0);
 
 export const Footer = () => (
   <footer className={styles.footer}>
     <Container className={styles.inner}>
+      <div className={styles.navigation}>
+        {NAVIGATION.map((group) => (
+          <nav key={group.title} aria-label={group.title} className={styles.navGroup}>
+            <h2 className={styles.navTitle}>{group.title}</h2>
+            <ul className={styles.navLinks}>
+              {group.links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href}>{link.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ))}
+      </div>
       <p className={styles.note}>
         Послуги додано до каталогу за згодою тих, хто їх надає. Кожен може будь-коли попросити змінити або
         видалити свою картку — просто напишіть нам у Telegram:{' '}

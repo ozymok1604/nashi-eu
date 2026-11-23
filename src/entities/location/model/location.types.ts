@@ -17,6 +17,8 @@ export type LocationId =
 export type Location = {
   id: LocationId;
   label: string;
+  /** Locative with preposition for headings, e.g. "у Спліті" */
+  labelIn: string;
 };
 
 export type RegionId = 'split' | 'zagreb';

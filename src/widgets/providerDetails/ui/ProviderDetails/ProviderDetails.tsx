@@ -1,4 +1,8 @@
+import Link from 'next/link';
+import { Fragment } from 'react';
+
 import { getCategory } from '@entities/category';
+import { getCategoryPath, getCityPath, hasLandingPage } from '@entities/landing';
 import { getLocationLabel } from '@entities/location';
 import { getAboutParagraphs, getProviderContactLinks, ProviderRating } from '@entities/provider';
 import type { Provider } from '@entities/provider';
@@ -22,6 +26,7 @@ export const ProviderDetails = ({ provider }: ProviderDetailsProps) => {
   const aboutParagraphs = getAboutParagraphs(provider.about);
   const photos = provider.photos ?? [];
   const services = provider.services ?? [];
+  const hasCategoryPage = hasLandingPage({ kind: 'category', categoryId: category.id });
 
   return (
     <article aria-labelledby="provider-title" className={styles.page}>
@@ -32,7 +37,9 @@ export const ProviderDetails = ({ provider }: ProviderDetailsProps) => {
               <span className={styles.badge}>
                 <Icon name={category.icon} />
               </span>
-              <p className={styles.category}>{category.label}</p>
+              <p className={styles.category}>
+                {hasCategoryPage ? <Link href={getCategoryPath(category.id)}>{category.label}</Link> : category.label}
+              </p>
             </div>
             <h1 id="provider-title" className={styles.title}>
               {provider.name}
@@ -46,7 +53,15 @@ export const ProviderDetails = ({ provider }: ProviderDetailsProps) => {
                   <Icon name="mapPin" size="sm" />
                   Де працює
                 </dt>
-                <dd>{provider.locations.map(getLocationLabel).join(', ')}</dd>
+                <dd>
+                  {provider.locations.map((townId, index) => (
+                    <Fragment key={townId}>
+                      {index > 0 && ', '}
+                      {/* Every town of a listed provider has its own page. */}
+                      <Link href={getCityPath(townId)}>{getLocationLabel(townId)}</Link>
+                    </Fragment>
+                  ))}
+                </dd>
               </div>
               {provider.priceFrom && (
                 <div className={styles.fact}>
