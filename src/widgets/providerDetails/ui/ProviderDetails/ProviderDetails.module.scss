@@ -71,6 +71,10 @@
   color: var(--color-accent);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
+
+  a {
+    color: inherit;
+  }
 }
 
 .title {
@@ -115,6 +119,10 @@
   dd {
     margin: 0;
     font-size: var(--font-size-sm);
+
+    a {
+      color: inherit;
+    }
   }
 }
 

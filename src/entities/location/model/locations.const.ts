@@ -3,19 +3,19 @@ import type { Location, Region } from './location.types';
 // All towns covered by the catalog.
 export const locations: readonly Location[] = [
   // Split region
-  { id: 'split', label: 'Спліт' },
-  { id: 'kastela', label: 'Каштела' },
-  { id: 'solin', label: 'Солін' },
-  { id: 'trogir', label: 'Трогір' },
-  { id: 'podstrana', label: 'Подстрана' },
-  { id: 'omis', label: 'Оміш' },
+  { id: 'split', label: 'Спліт', labelIn: 'у Спліті' },
+  { id: 'kastela', label: 'Каштела', labelIn: 'у Каштелі' },
+  { id: 'solin', label: 'Солін', labelIn: 'у Соліні' },
+  { id: 'trogir', label: 'Трогір', labelIn: 'у Трогірі' },
+  { id: 'podstrana', label: 'Подстрана', labelIn: 'у Подстрані' },
+  { id: 'omis', label: 'Оміш', labelIn: 'в Оміші' },
   // Zagreb region
-  { id: 'zagreb', label: 'Загреб' },
-  { id: 'velika-gorica', label: 'Велика Гориця' },
-  { id: 'samobor', label: 'Самобор' },
-  { id: 'zapresic', label: 'Запрешич' },
-  { id: 'sveta-nedelja', label: 'Свєта Неделя' },
-  { id: 'dugo-selo', label: 'Дуго Село' },
+  { id: 'zagreb', label: 'Загреб', labelIn: 'у Загребі' },
+  { id: 'velika-gorica', label: 'Велика Гориця', labelIn: 'у Великій Гориці' },
+  { id: 'samobor', label: 'Самобор', labelIn: 'у Самоборі' },
+  { id: 'zapresic', label: 'Запрешич', labelIn: 'у Запрешичі' },
+  { id: 'sveta-nedelja', label: 'Свєта Неделя', labelIn: 'у Свєтій Неделі' },
+  { id: 'dugo-selo', label: 'Дуго Село', labelIn: 'у Дуго Селі' },
 ];
 
 // Regions in display order. To add a town, add it to `locations` and to its region's `towns`.

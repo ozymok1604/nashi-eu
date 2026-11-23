@@ -2,10 +2,13 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { getCategory } from '@entities/category';
+import { getLandingPath, hasLandingPage } from '@entities/landing';
+import type { LandingPage } from '@entities/landing';
 import { getLocationLabel } from '@entities/location';
 import { getProviderById, getProviderPath, providers } from '@entities/provider';
 import type { Provider } from '@entities/provider';
-import { siteConfig } from '@shared/config';
+import { env, siteConfig } from '@shared/config';
+import { JsonLd } from '@shared/ui';
 import { Footer } from '@widgets/footer';
 import { ProviderDetails, ProviderTopBar } from '@widgets/providerDetails';
 
@@ -33,6 +36,51 @@ const buildProviderTitle = (provider: Provider): string => {
   return `${provider.name} — ${context} | ${siteConfig.name}`;
 };
 
+/**
+ * schema.org markup for the provider page: the business itself plus a breadcrumb (shown by Google
+ * instead of the raw URL). Contacts and the manual rating are left out on purpose: contacts are
+ * personal data we don't need to expose to crawlers, and Google forbids review markup for ratings
+ * that weren't collected on this site.
+ */
+const buildProviderSchema = (provider: Provider): object[] => {
+  const homeUrl = new URL('/', env.siteUrl).toString();
+  const pageUrl = new URL(getProviderPath(provider.id), env.siteUrl).toString();
+  const towns = provider.locations.map(getLocationLabel);
+  const categoryPage: LandingPage = { kind: 'category', categoryId: provider.categoryId };
+  const absoluteUrl = (path: string): string => new URL(path, env.siteUrl).toString();
+
+  const business = {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    '@id': pageUrl,
+    name: provider.name,
+    description: provider.description,
+    url: pageUrl,
+    image: provider.photos?.length
+      ? provider.photos.map((photo) => new URL(photo.src, env.siteUrl).toString())
+      : new URL(siteConfig.ogImage.url, env.siteUrl).toString(),
+    address: { '@type': 'PostalAddress', addressLocality: towns[0], addressCountry: 'HR' },
+    areaServed: towns.map((town) => ({ '@type': 'City', name: town })),
+    ...(provider.priceFrom ? { priceRange: provider.priceFrom } : {}),
+    ...(provider.services?.length ? { keywords: provider.services.join(', ') } : {}),
+  };
+
+  const breadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: siteConfig.name, item: homeUrl },
+      // The category page sits between the home page and the provider when it exists.
+      ...(hasLandingPage(categoryPage)
+        ? [{ name: getCategory(provider.categoryId).label, item: absoluteUrl(getLandingPath(categoryPage)) }]
+        : []),
+      { name: provider.name, item: pageUrl },
+    ].map((crumb, index) => ({ '@type': 'ListItem', position: index + 1, ...crumb })),
+  };
+
+  return [business, breadcrumb];
+};
+
 export function generateStaticParams() {
   return providers.map((provider) => ({ id: provider.id }));
 }
@@ -51,6 +99,8 @@ export async function generateMetadata({ params }: ProviderPageProps): Promise<M
     alternates: { canonical: getProviderPath(provider.id) },
     openGraph: {
       title,
+      // Page-level openGraph replaces the layout's one entirely, so repeat the site name here.
+      siteName: siteConfig.name,
       description: provider.description,
       locale: 'uk_UA',
       type: 'profile',
@@ -69,6 +119,7 @@ export default async function ProviderPage({ params }: ProviderPageProps) {
 
   return (
     <>
+      <JsonLd data={buildProviderSchema(provider)} />
       <ProviderTopBar />
       <main>
         <ProviderDetails provider={provider} />
