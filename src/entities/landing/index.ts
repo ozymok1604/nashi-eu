@@ -1,13 +1,13 @@
 export {
+  buildLandingCatalog,
   getLandingBreadcrumbs,
   getLandingContent,
   getLandingNavigation,
   getPageProviders,
   getRelatedLandingLinks,
   hasLandingPage,
-  landingPages,
 } from './lib/landing.util';
-export type { LandingLinkGroup } from './lib/landing.util';
+export type { LandingCatalog, LandingLinkGroup } from './lib/landing.util';
 export {
   getCategoryPath,
   getCityCategoryPath,

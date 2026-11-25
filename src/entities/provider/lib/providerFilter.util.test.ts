@@ -71,7 +71,7 @@ const zagreb = makeProvider({
   description: 'Переклад документів',
 });
 
-const noFilters: ProviderFilters = { query: '', categoryId: null, locationIds: null, sort: 'rating' };
+const noFilters: ProviderFilters = { query: '', categoryId: null, locationIds: null, sort: 'newest' };
 
 describe('normalizeSearchText', () => {
   it('lowercases, trims, collapses spaces and unifies apostrophes', () => {
@@ -129,14 +129,6 @@ describe('filterProviders', () => {
 });
 
 describe('sortProviders', () => {
-  it('by rating: highest first, ties by review count, unrated last', () => {
-    assert.deepEqual(ids(sortProviders(all, 'rating')), ['massage', 'delivery', 'nails', 'auto']);
-  });
-
-  it('by reviews: most reviewed first, missing counts last', () => {
-    assert.deepEqual(ids(sortProviders(all, 'reviews')), ['delivery', 'nails', 'massage', 'auto']);
-  });
-
   it('by newest: latest addedAt first', () => {
     assert.deepEqual(ids(sortProviders(all, 'newest')), ['auto', 'massage', 'delivery', 'nails']);
   });

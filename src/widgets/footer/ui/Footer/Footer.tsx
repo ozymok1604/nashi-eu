@@ -1,22 +1,23 @@
 import Link from 'next/link';
 
 import { getLandingNavigation } from '@entities/landing';
+import { getLandingCatalog } from '@entities/landing/server';
 import { ANALYTICS_EVENT, siteConfig } from '@shared/config';
 import { analyticsAttributes, getTelegramUrl } from '@shared/lib';
 import { Container } from '@shared/ui';
 
 import styles from './Footer.module.scss';
 
-// Evaluated once at build time (static export).
-const CURRENT_YEAR = new Date().getFullYear();
-// Town and category pages; on every page so search engines find them.
-const NAVIGATION = getLandingNavigation().filter((group) => group.links.length > 0);
+export const Footer = async () => {
+  const year = new Date().getFullYear();
+  // Town and category pages; on every page so search engines find them.
+  const navigation = getLandingNavigation(await getLandingCatalog()).filter((group) => group.links.length > 0);
 
-export const Footer = () => (
+  return (
   <footer className={styles.footer}>
     <Container className={styles.inner}>
       <div className={styles.navigation}>
-        {NAVIGATION.map((group) => (
+        {navigation.map((group) => (
           <nav key={group.title} aria-label={group.title} className={styles.navGroup}>
             <h2 className={styles.navTitle}>{group.title}</h2>
             <ul className={styles.navLinks}>
@@ -47,8 +48,9 @@ export const Footer = () => (
         особистих даних.
       </p>
       <p className={styles.copy}>
-        © {CURRENT_YEAR} {siteConfig.name}
+        © {year} {siteConfig.name}
       </p>
     </Container>
   </footer>
-);
+  );
+};

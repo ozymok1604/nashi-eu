@@ -1,11 +1,16 @@
 import type { NextConfig } from 'next';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const nextConfig: NextConfig = {
-  // Fully static site: `next build` emits plain HTML/CSS/JS into `out/`.
-  output: 'export',
-  // Emit /provider/<id>/index.html so every static host serves direct links.
+  // Keep the file watcher on this repo. A package-lock in the home directory
+  // otherwise makes Turbopack treat the whole home folder as the workspace.
+  turbopack: {
+    root: path.dirname(fileURLToPath(import.meta.url)),
+  },
+  // /provider/<id>/ keeps working on Vercel the same way the old static export did.
   trailingSlash: true,
-  // No image optimization server in a static export; photos are served as-is from /public.
+  // Photos are served as uploaded (local /public or Supabase Storage). No image optimizer.
   images: { unoptimized: true },
   reactStrictMode: true,
 };

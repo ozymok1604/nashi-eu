@@ -2,8 +2,9 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 
 import { isCategoryId } from '@entities/category';
-import { hasLandingPage, landingPages } from '@entities/landing';
+import { hasLandingPage } from '@entities/landing';
 import type { LandingPage } from '@entities/landing';
+import { getLandingCatalog } from '@entities/landing/server';
 import { isLocationId } from '@entities/location';
 import { Footer } from '@widgets/footer';
 import { buildLandingMetadata, LandingView } from '@widgets/landing';
@@ -13,8 +14,7 @@ type CityCategoryPageProps = {
   params: Promise<{ city: string; category: string }>;
 };
 
-// Static export: only town + category pairs with enough providers get a page.
-export const dynamicParams = false;
+export const revalidate = 60;
 
 const resolvePage = async (params: CityCategoryPageProps['params']): Promise<LandingPage | undefined> => {
   const { city, category } = await params;
@@ -22,18 +22,19 @@ const resolvePage = async (params: CityCategoryPageProps['params']): Promise<Lan
     return undefined;
   }
   const page: LandingPage = { kind: 'cityCategory', cityId: city, categoryId: category };
-  return hasLandingPage(page) ? page : undefined;
+  return hasLandingPage(await getLandingCatalog(), page) ? page : undefined;
 };
 
-export function generateStaticParams() {
-  return landingPages.flatMap((page) =>
+export async function generateStaticParams() {
+  const catalog = await getLandingCatalog();
+  return catalog.pages.flatMap((page) =>
     page.kind === 'cityCategory' ? [{ city: page.cityId, category: page.categoryId }] : [],
   );
 }
 
 export async function generateMetadata({ params }: CityCategoryPageProps): Promise<Metadata> {
   const page = await resolvePage(params);
-  return page ? buildLandingMetadata(page) : {};
+  return page ? buildLandingMetadata(await getLandingCatalog(), page) : {};
 }
 
 export default async function CityCategoryPage({ params }: CityCategoryPageProps) {

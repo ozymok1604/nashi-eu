@@ -1,6 +1,7 @@
 import type { Provider } from './provider.types';
 
-// Catalog data, edited by hand. See README → "Adding a new provider".
+// Checked-in catalog. Used when Supabase env vars are empty, and as the source for `npm run seed`.
+// Once NEXT_PUBLIC_SUPABASE_URL is set, the site reads published rows from Supabase instead.
 // Publish only listings the provider has agreed to.
 export const providers: Provider[] = [
   {

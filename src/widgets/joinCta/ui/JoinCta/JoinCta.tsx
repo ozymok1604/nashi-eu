@@ -1,5 +1,5 @@
 import { ANALYTICS_EVENT, siteConfig } from '@shared/config';
-import { analyticsAttributes, getTelegramUrl } from '@shared/lib';
+import { analyticsAttributes } from '@shared/lib';
 import { ButtonLink, Container } from '@shared/ui';
 
 import styles from './JoinCta.module.scss';
@@ -10,22 +10,21 @@ export const JoinCta = () => (
       <div className={styles.box}>
         <div className={styles.content}>
           <h2 id="join-title" className={styles.title}>
-            Надаєте послуги? Додамо вашу картку
+            Надаєте послуги? Додайте картку самі
           </h2>
           <p className={styles.text}>
-            Ваша картка завжди на виду й доступна в пошуку. Без договорів і прихованих платежів, скасувати можна
-            будь-коли. Напишіть у Telegram: хто ви, які послуги надаєте та в якому місті.
+            Заповніть форму: хто ви, які послуги надаєте, місто і фото. Картка з’явиться в каталозі після
+            перевірки. Без договорів і прихованих платежів, прибрати її можна будь-коли.
           </p>
         </div>
         <ButtonLink
-          href={getTelegramUrl(siteConfig.contactTelegram)}
-          external
+          href="/dodaty/"
           variant="inverse"
-          iconName="telegram"
+          iconName="plus"
           className={styles.button}
-          {...analyticsAttributes(ANALYTICS_EVENT.joinTelegramClick)}
+          {...analyticsAttributes(ANALYTICS_EVENT.addServiceClick)}
         >
-          Написати в Telegram
+          Додати послугу
         </ButtonLink>
       </div>
     </Container>

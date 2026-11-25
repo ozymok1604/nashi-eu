@@ -3,9 +3,10 @@ import { notFound } from 'next/navigation';
 
 import { getCategory } from '@entities/category';
 import { getLandingPath, hasLandingPage } from '@entities/landing';
-import type { LandingPage } from '@entities/landing';
+import type { LandingCatalog, LandingPage } from '@entities/landing';
+import { getLandingCatalog } from '@entities/landing/server';
 import { getLocationLabel } from '@entities/location';
-import { getProviderById, getProviderPath, providers } from '@entities/provider';
+import { findProviderById, getProviderPath } from '@entities/provider';
 import type { Provider } from '@entities/provider';
 import { env, siteConfig } from '@shared/config';
 import { JsonLd } from '@shared/ui';
@@ -16,8 +17,7 @@ type ProviderPageProps = {
   params: Promise<{ id: string }>;
 };
 
-// Static export: one HTML page per provider, nothing else.
-export const dynamicParams = false;
+export const revalidate = 60;
 
 /** More than this many towns is shortened to "<first town> та околиці" to keep titles short. */
 const MAX_TOWNS_IN_TITLE = 2;
@@ -42,7 +42,7 @@ const buildProviderTitle = (provider: Provider): string => {
  * personal data we don't need to expose to crawlers, and Google forbids review markup for ratings
  * that weren't collected on this site.
  */
-const buildProviderSchema = (provider: Provider): object[] => {
+const buildProviderSchema = (catalog: LandingCatalog, provider: Provider): object[] => {
   const homeUrl = new URL('/', env.siteUrl).toString();
   const pageUrl = new URL(getProviderPath(provider.id), env.siteUrl).toString();
   const towns = provider.locations.map(getLocationLabel);
@@ -71,7 +71,7 @@ const buildProviderSchema = (provider: Provider): object[] => {
     itemListElement: [
       { name: siteConfig.name, item: homeUrl },
       // The category page sits between the home page and the provider when it exists.
-      ...(hasLandingPage(categoryPage)
+      ...(hasLandingPage(catalog, categoryPage)
         ? [{ name: getCategory(provider.categoryId).label, item: absoluteUrl(getLandingPath(categoryPage)) }]
         : []),
       { name: provider.name, item: pageUrl },
@@ -81,13 +81,19 @@ const buildProviderSchema = (provider: Provider): object[] => {
   return [business, breadcrumb];
 };
 
-export function generateStaticParams() {
-  return providers.map((provider) => ({ id: provider.id }));
+export async function generateStaticParams() {
+  const catalog = await getLandingCatalog();
+  return catalog.providers.map((provider) => ({ id: provider.id }));
 }
+
+const loadProvider = async (id: string) => {
+  const catalog = await getLandingCatalog();
+  return { catalog, provider: findProviderById(catalog.providers, id) };
+};
 
 export async function generateMetadata({ params }: ProviderPageProps): Promise<Metadata> {
   const { id } = await params;
-  const provider = getProviderById(id);
+  const { provider } = await loadProvider(id);
   if (!provider) {
     return {};
   }
@@ -112,14 +118,14 @@ export async function generateMetadata({ params }: ProviderPageProps): Promise<M
 
 export default async function ProviderPage({ params }: ProviderPageProps) {
   const { id } = await params;
-  const provider = getProviderById(id);
+  const { catalog, provider } = await loadProvider(id);
   if (!provider) {
     notFound();
   }
 
   return (
     <>
-      <JsonLd data={buildProviderSchema(provider)} />
+      <JsonLd data={buildProviderSchema(catalog, provider)} />
       <ProviderTopBar />
       <main>
         <ProviderDetails provider={provider} />

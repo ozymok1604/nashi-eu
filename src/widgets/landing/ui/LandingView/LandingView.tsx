@@ -9,6 +9,7 @@ import {
   getRelatedLandingLinks,
 } from '@entities/landing';
 import type { LandingPage } from '@entities/landing';
+import { getLandingCatalog } from '@entities/landing/server';
 import { DEFAULT_PROVIDER_SORT, ProviderCard, sortProviders } from '@entities/provider';
 import { siteConfig } from '@shared/config';
 import { Container, JsonLd } from '@shared/ui';
@@ -20,16 +21,17 @@ type LandingViewProps = {
   page: LandingPage;
 };
 
-/** Static search landing page: providers of a town and/or category plus links to related pages. */
-export const LandingView = ({ page }: LandingViewProps) => {
-  const content = getLandingContent(page);
-  const list = sortProviders(getPageProviders(page), DEFAULT_PROVIDER_SORT);
+/** Search landing page: providers of a town and/or category plus links to related pages. */
+export const LandingView = async ({ page }: LandingViewProps) => {
+  const catalog = await getLandingCatalog();
+  const content = getLandingContent(catalog, page);
+  const list = sortProviders(getPageProviders(catalog, page), DEFAULT_PROVIDER_SORT);
   const crumbs = [{ href: '/', label: siteConfig.name }, ...getLandingBreadcrumbs(page)];
-  const relatedGroups = getRelatedLandingLinks(page);
+  const relatedGroups = getRelatedLandingLinks(catalog, page);
 
   return (
     <>
-      <JsonLd data={buildLandingSchema(page)} />
+      <JsonLd data={buildLandingSchema(catalog, page)} />
 
       <section aria-labelledby="landing-title" className={styles.hero}>
         <Container className={styles.heroInner}>

@@ -1,8 +1,7 @@
 import type { Provider } from '../model/provider.types';
-import { providers } from '../model/providers.const';
 
-export const getProviderById = (id: string): Provider | undefined =>
-  providers.find((provider) => provider.id === id);
+export const findProviderById = (list: readonly Provider[], id: string): Provider | undefined =>
+  list.find((provider) => provider.id === id);
 
 /** Path of the provider page (trailing slash matches `trailingSlash: true`). */
 export const getProviderPath = (id: string): string => `/provider/${encodeURIComponent(id)}/`;

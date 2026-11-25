@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 
 import { env } from '@shared/config';
 
-// Generated once at build time into out/robots.txt (static export).
+// Generated with the app. Lists the sitemap URL.
 export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {

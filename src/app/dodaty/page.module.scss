@@ -1,0 +1,21 @@
+.main {
+  padding: var(--space-8) 0 var(--space-16);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: calc(var(--content-max) + var(--space-16));
+}
+
+.title {
+  font-size: var(--font-size-display);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.lead {
+  max-width: var(--content-max);
+  color: var(--color-text-muted);
+}
