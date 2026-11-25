@@ -1,7 +1,7 @@
 # Наші. Хорватія
 
 A catalog of services offered by Ukrainians in Split, Croatia and nearby towns (Kaštela, Solin, Trogir, Podstrana, Omiš), plus the Zagreb region.
-Cards live in Supabase once it is configured. Until then the site reads the checked-in list in `providers.const.ts`.
+Cards and photos live in Supabase. Without the project URL and publishable key the catalog is empty.
 
 ## Stack
 
@@ -30,9 +30,9 @@ npm run build   # production build
 | `NEXT_PUBLIC_SITE_URL` | Absolute site URL for link previews, canonical URLs and the sitemap. On Vercel the production domain is used automatically if this is not set | `http://localhost:3000` |
 | `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Google Search Console "HTML tag" verification code (only the `content` value). Set to an empty value to remove the tag | the project's code (in `env.config.ts`) |
 | `NEXT_PUBLIC_UMAMI_WEBSITE_ID` | Umami Cloud website ID for analytics. Set to an empty value to turn analytics off | the project's ID (in `env.config.ts`) |
-| `NEXT_PUBLIC_SUPABASE_URL` | Project URL from the Supabase Connect dialog. Leave empty (together with the publishable key) to keep reading `providers.const.ts` | empty |
+| `NEXT_PUBLIC_SUPABASE_URL` | Project URL from the Supabase Connect dialog. Leave empty (together with the publishable key) and the catalog is empty | empty |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Publishable key from the same dialog (`sb_publishable_…`). Public read of `published` rows only | empty |
-| `SUPABASE_SECRET_KEY` | Secret key from Settings → API Keys (`sb_secret_…`). Server only: the submission API and `npm run seed`. Never put it in client code | empty |
+| `SUPABASE_SECRET_KEY` | Secret key from Settings → API Keys (`sb_secret_…`). Server only: the submission API. Never put it in client code | empty |
 
 Set them in `.env.local` for local development, and under **Project Settings → Environment Variables** on Vercel.
 `NEXT_PUBLIC_*` values are inlined into the browser bundle, so rebuild after changing those. The secret key stays on the server.
@@ -91,12 +91,11 @@ People add themselves at `/dodaty/`. The form stores a row with `status = pendin
 1. Create a project at [supabase.com](https://supabase.com).
 2. SQL Editor → paste `supabase/schema.sql` → Run.
 3. In the project, open **Connect** and copy the two lines from the `.env.local` tab (`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`). Then in **Settings → API Keys → Secret keys** copy the secret key as `SUPABASE_SECRET_KEY`. Put all three in `.env.local` (see `.env.example`) and in Vercel.
-4. `npm run seed` copies the current cards and their photos into Supabase as `published`.
-5. New cards: open Table Editor → `providers` → set `status` to `published`. To take one down, set `hidden`.
+4. New cards: open Table Editor → `providers` → set `status` to `published`. To take one down, set `hidden`.
 
 A published card shows up within about a minute. Its page is `/provider/<id>/`.
 
-Until the Supabase URL and publishable key are set, the site keeps reading `src/entities/provider/model/providers.const.ts` and the form answers that it is not connected yet.
+Until the Supabase URL and publishable key are set, the catalog is empty and the form answers that it is not connected yet.
 
 **Consent.** Publish only details and photos the provider agreed to share. Photos of other people need those people's consent too.
 
@@ -114,7 +113,7 @@ To add a town: add its id to `LocationId` (`location.types.ts`), its label to `l
 To add a region (e.g. Rijeka): add `RegionId`, its towns, and a `regions` entry — it appears in the dropdown and the header automatically.
 New categories: extend the union type and the constants array in `src/entities/category`.
 
-**Removing a provider:** set `status` to `hidden` in Supabase. While the site still reads the TypeScript file, delete the object and the `public/providers/<id>/` folder, then redeploy.
+**Removing a provider:** set `status` to `hidden` in Supabase.
 
 ## Shareable filters
 
