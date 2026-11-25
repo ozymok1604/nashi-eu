@@ -3,6 +3,7 @@ import { Fragment } from 'react';
 
 import { getCategory } from '@entities/category';
 import { getCategoryPath, getCityPath, hasLandingPage } from '@entities/landing';
+import { getLandingCatalog } from '@entities/landing/server';
 import { getLocationLabel } from '@entities/location';
 import { getAboutParagraphs, getProviderContactLinks, ProviderRating } from '@entities/provider';
 import type { Provider } from '@entities/provider';
@@ -20,13 +21,13 @@ type ProviderDetailsProps = {
   provider: Provider;
 };
 
-export const ProviderDetails = ({ provider }: ProviderDetailsProps) => {
+export const ProviderDetails = async ({ provider }: ProviderDetailsProps) => {
   const category = getCategory(provider.categoryId);
   const contacts = getProviderContactLinks(provider);
   const aboutParagraphs = getAboutParagraphs(provider.about);
   const photos = provider.photos ?? [];
   const services = provider.services ?? [];
-  const hasCategoryPage = hasLandingPage({ kind: 'category', categoryId: category.id });
+  const hasCategoryPage = hasLandingPage(await getLandingCatalog(), { kind: 'category', categoryId: category.id });
 
   return (
     <article aria-labelledby="provider-title" className={styles.page}>
@@ -44,7 +45,7 @@ export const ProviderDetails = ({ provider }: ProviderDetailsProps) => {
             <h1 id="provider-title" className={styles.title}>
               {provider.name}
             </h1>
-            <ProviderRating rating={provider.rating} reviewsCount={provider.reviewsCount} size="lg" />
+            <ProviderRating rating={provider.rating} size="lg" />
             <p className={styles.lead}>{provider.description}</p>
 
             <dl className={styles.facts}>

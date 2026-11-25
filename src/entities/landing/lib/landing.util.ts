@@ -2,7 +2,6 @@ import { categories, getCategory } from '@entities/category';
 import type { CategoryId } from '@entities/category';
 import { getLocationLabel, getLocationLabelIn, locations } from '@entities/location';
 import type { LocationId } from '@entities/location';
-import { providers } from '@entities/provider';
 import type { Provider } from '@entities/provider';
 import { pluralizeUk } from '@shared/lib';
 
@@ -24,14 +23,22 @@ const CATEGORY_ORDER = categories.map((category) => category.id);
 /** How many service tags go into the meta description. */
 const DESCRIPTION_SERVICES = 6;
 
-/** All landing pages of the catalog, computed once at build time. */
-export const landingPages: readonly LandingPage[] = buildLandingPages(providers, TOWN_ORDER, CATEGORY_ORDER);
+/** Published providers plus the landing pages that can be built from them. */
+export type LandingCatalog = {
+  providers: readonly Provider[];
+  pages: readonly LandingPage[];
+};
 
-const landingPaths = new Set(landingPages.map(getLandingPath));
+export const buildLandingCatalog = (list: readonly Provider[]): LandingCatalog => ({
+  providers: list,
+  pages: buildLandingPages(list, TOWN_ORDER, CATEGORY_ORDER),
+});
 
-export const hasLandingPage = (page: LandingPage): boolean => landingPaths.has(getLandingPath(page));
+export const hasLandingPage = (catalog: LandingCatalog, page: LandingPage): boolean =>
+  catalog.pages.some((item) => getLandingPath(item) === getLandingPath(page));
 
-export const getPageProviders = (page: LandingPage): Provider[] => getLandingProviders(providers, page);
+export const getPageProviders = (catalog: LandingCatalog, page: LandingPage): Provider[] =>
+  getLandingProviders(catalog.providers, page);
 
 const lowerFirst = (text: string): string => text.charAt(0).toLocaleLowerCase('uk') + text.slice(1);
 
@@ -45,8 +52,8 @@ const buildDescription = (lead: string, list: readonly Provider[], topics?: read
   return `${lead}${itemsText}. Контакти, ціни та фото — пишіть напряму українською.`;
 };
 
-export const getLandingContent = (page: LandingPage): LandingContent => {
-  const list = getPageProviders(page);
+export const getLandingContent = (catalog: LandingCatalog, page: LandingPage): LandingContent => {
+  const list = getPageProviders(catalog, page);
   const count = countServices(list.length);
 
   switch (page.kind) {
@@ -120,10 +127,10 @@ const categoryLink = (categoryId: CategoryId): LandingLink => ({
 });
 
 /** Links to neighbouring landing pages (internal links help both visitors and search engines). */
-export const getRelatedLandingLinks = (page: LandingPage): LandingLinkGroup[] => {
-  const cityPages = landingPages.filter((p) => p.kind === 'city');
-  const categoryPages = landingPages.filter((p) => p.kind === 'category');
-  const cityCategoryPages = landingPages.filter((p) => p.kind === 'cityCategory');
+export const getRelatedLandingLinks = (catalog: LandingCatalog, page: LandingPage): LandingLinkGroup[] => {
+  const cityPages = catalog.pages.filter((item) => item.kind === 'city');
+  const categoryPages = catalog.pages.filter((item) => item.kind === 'category');
+  const cityCategoryPages = catalog.pages.filter((item) => item.kind === 'cityCategory');
 
   const groups: LandingLinkGroup[] = [];
   switch (page.kind) {
@@ -131,24 +138,26 @@ export const getRelatedLandingLinks = (page: LandingPage): LandingLinkGroup[] =>
       groups.push({
         title: `Категорії ${getLocationLabelIn(page.cityId)}`,
         links: cityCategoryPages
-          .filter((p) => p.cityId === page.cityId)
-          .map((p) => ({ href: getLandingPath(p), label: getCategory(p.categoryId).label })),
+          .filter((item) => item.cityId === page.cityId)
+          .map((item) => ({ href: getLandingPath(item), label: getCategory(item.categoryId).label })),
       });
       groups.push({
         title: 'Інші міста',
-        links: cityPages.filter((p) => p.cityId !== page.cityId).map((p) => cityLink(p.cityId)),
+        links: cityPages.filter((item) => item.cityId !== page.cityId).map((item) => cityLink(item.cityId)),
       });
       break;
     case 'category':
       groups.push({
         title: `${getCategory(page.categoryId).label} у містах`,
         links: cityCategoryPages
-          .filter((p) => p.categoryId === page.categoryId)
-          .map((p) => ({ href: getLandingPath(p), label: getLocationLabel(p.cityId) })),
+          .filter((item) => item.categoryId === page.categoryId)
+          .map((item) => ({ href: getLandingPath(item), label: getLocationLabel(item.cityId) })),
       });
       groups.push({
         title: 'Інші категорії',
-        links: categoryPages.filter((p) => p.categoryId !== page.categoryId).map((p) => categoryLink(p.categoryId)),
+        links: categoryPages
+          .filter((item) => item.categoryId !== page.categoryId)
+          .map((item) => categoryLink(item.categoryId)),
       });
       break;
     case 'cityCategory':
@@ -156,7 +165,7 @@ export const getRelatedLandingLinks = (page: LandingPage): LandingLinkGroup[] =>
         title: 'Дивіться також',
         links: [
           { href: getCityPath(page.cityId), label: `Усі послуги ${getLocationLabelIn(page.cityId)}` },
-          ...(hasLandingPage({ kind: 'category', categoryId: page.categoryId })
+          ...(hasLandingPage(catalog, { kind: 'category', categoryId: page.categoryId })
             ? [{ href: getCategoryPath(page.categoryId), label: `${getCategory(page.categoryId).label} у всій Хорватії` }]
             : []),
         ],
@@ -167,13 +176,13 @@ export const getRelatedLandingLinks = (page: LandingPage): LandingLinkGroup[] =>
 };
 
 /** Town and category pages for site-wide navigation (footer). */
-export const getLandingNavigation = (): LandingLinkGroup[] => [
+export const getLandingNavigation = (catalog: LandingCatalog): LandingLinkGroup[] => [
   {
     title: 'Міста',
-    links: landingPages.flatMap((p) => (p.kind === 'city' ? [cityLink(p.cityId)] : [])),
+    links: catalog.pages.flatMap((page) => (page.kind === 'city' ? [cityLink(page.cityId)] : [])),
   },
   {
     title: 'Категорії',
-    links: landingPages.flatMap((p) => (p.kind === 'category' ? [categoryLink(p.categoryId)] : [])),
+    links: catalog.pages.flatMap((page) => (page.kind === 'category' ? [categoryLink(page.categoryId)] : [])),
   },
 ];

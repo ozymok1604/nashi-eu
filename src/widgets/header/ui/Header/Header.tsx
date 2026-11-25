@@ -1,6 +1,6 @@
 import { categories } from '@entities/category';
 import { getLocationLabel, locations, regions } from '@entities/location';
-import { providers } from '@entities/provider';
+import { getPublishedProviders } from '@entities/provider/server';
 import { ANALYTICS_EVENT, siteConfig } from '@shared/config';
 import { analyticsAttributes, pluralizeUk } from '@shared/lib';
 import type { IconName } from '@shared/ui';
@@ -16,22 +16,24 @@ type Stat = {
 // Main cities of all regions, e.g. "Спліт · Загреб · Хорватія".
 const regionBadge = [...regions.map((region) => getLocationLabel(region.mainTown)), 'Хорватія'].join(' · ');
 
-const stats: Stat[] = [
-  {
-    icon: 'users',
-    text: `${providers.length} ${pluralizeUk(providers.length, ['послуга', 'послуги', 'послуг'])}`,
-  },
-  {
-    icon: 'mapPin',
-    text: `${locations.length} ${pluralizeUk(locations.length, ['місто', 'міста', 'міст'])}`,
-  },
-  {
-    icon: 'other',
-    text: `${categories.length} ${pluralizeUk(categories.length, ['категорія', 'категорії', 'категорій'])}`,
-  },
-];
+export const Header = async () => {
+  const providerCount = (await getPublishedProviders()).length;
+  const stats: Stat[] = [
+    {
+      icon: 'users',
+      text: `${providerCount} ${pluralizeUk(providerCount, ['послуга', 'послуги', 'послуг'])}`,
+    },
+    {
+      icon: 'mapPin',
+      text: `${locations.length} ${pluralizeUk(locations.length, ['місто', 'міста', 'міст'])}`,
+    },
+    {
+      icon: 'other',
+      text: `${categories.length} ${pluralizeUk(categories.length, ['категорія', 'категорії', 'категорій'])}`,
+    },
+  ];
 
-export const Header = () => (
+  return (
   <header className={styles.header}>
     <a href={`#${siteConfig.sectionIds.catalog}`} className={styles.skipLink}>
       Перейти до каталогу
@@ -43,7 +45,7 @@ export const Header = () => (
           <span className={styles.regionText}>{regionBadge}</span>
         </p>
         <ButtonLink
-          href={`#${siteConfig.sectionIds.join}`}
+          href="/dodaty/"
           iconName="plus"
           className={styles.addButton}
           aria-label="Додати послугу"
@@ -64,4 +66,5 @@ export const Header = () => (
       </ul>
     </Container>
   </header>
-);
+  );
+};

@@ -5,7 +5,8 @@ import type { MouseEvent } from 'react';
 
 import { getCategory } from '@entities/category';
 import { getLocationLabel } from '@entities/location';
-import { filterAndSortProviders, ProviderCard, providers } from '@entities/provider';
+import { filterAndSortProviders, ProviderCard } from '@entities/provider';
+import type { Provider } from '@entities/provider';
 import { CategoryFilter } from '@features/categoryFilter';
 import { LocationFilter } from '@features/locationFilter';
 import { SearchInput } from '@features/search';
@@ -19,13 +20,14 @@ import { EmptyState } from '../EmptyState/EmptyState';
 import styles from './CatalogView.module.scss';
 
 type CatalogViewProps = {
+  providers: readonly Provider[];
   filters: CatalogFilters;
   onFiltersChange: (patch: Partial<CatalogFilters>) => void;
   onReset: () => void;
 };
 
-export const CatalogView = ({ filters, onFiltersChange, onReset }: CatalogViewProps) => {
-  const results = useMemo(() => filterAndSortProviders(providers, toProviderFilters(filters)), [filters]);
+export const CatalogView = ({ providers, filters, onFiltersChange, onReset }: CatalogViewProps) => {
+  const results = useMemo(() => filterAndSortProviders(providers, toProviderFilters(filters)), [providers, filters]);
   const hasActiveFilters = filters.query !== '' || filters.categoryId !== null || filters.place !== null;
 
   const handleSearch = useCallback((query: string) => onFiltersChange({ query }), [onFiltersChange]);

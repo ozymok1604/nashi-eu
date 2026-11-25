@@ -13,7 +13,7 @@ export type ProviderContacts = {
 };
 
 export type ProviderPhoto = {
-  /** Path under /public, e.g. "/providers/nails-olena/1.jpg" */
+  /** Site path ("/providers/nails-olena/1.jpg") or an absolute Storage URL. */
   src: string;
   /** Short description of the photo for screen readers and the viewer caption */
   alt: string;
@@ -46,7 +46,7 @@ export type Provider = {
   addedAt: string;
 };
 
-export type ProviderSort = 'rating' | 'reviews' | 'newest' | 'name';
+export type ProviderSort = 'newest' | 'name';
 
 export type ProviderFilters = {
   query: string;

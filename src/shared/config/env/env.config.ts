@@ -1,5 +1,6 @@
-// All environment access goes through this file.
-// NEXT_PUBLIC_* values are inlined at build time (static export).
+// All public environment access goes through this file.
+// NEXT_PUBLIC_* values are inlined into the browser bundle.
+// The Supabase service-role key is read only in server modules and is not listed here.
 
 const resolveSiteUrl = (): string => {
   if (process.env.NEXT_PUBLIC_SITE_URL) {

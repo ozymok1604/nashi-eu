@@ -5,10 +5,10 @@ export const ANALYTICS_EVENT = {
   contactClick: 'contact-click',
   /** "Поділитися" on a provider page. Data: provider id. */
   shareClick: 'share-click',
-  /** Header "Додати послугу" button. */
+  /** Header and join banner "Додати послугу" links. */
   addServiceClick: 'add-service-click',
-  /** "Написати в Telegram" in the join banner. */
-  joinTelegramClick: 'join-telegram-click',
+  /** Submit button on the add-service form. */
+  submitService: 'submit-service',
   /** Telegram link in the footer. */
   footerTelegramClick: 'footer-telegram-click',
 } as const;

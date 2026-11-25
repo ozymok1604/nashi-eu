@@ -1,14 +1,19 @@
 'use client';
 
+import type { Provider } from '@entities/provider';
+
 import { DEFAULT_CATALOG_FILTERS } from '../../model/catalogParams.util';
 import { CatalogView } from '../CatalogView/CatalogView';
 
 const noop = () => {};
 
+type CatalogFallbackProps = {
+  providers: readonly Provider[];
+};
+
 /**
- * Pre-rendered into the static HTML: the full catalog with default filters,
- * replaced by the URL-aware CatalogSection after hydration.
+ * Shown while the URL-aware catalog hydrates: the full list with default filters.
  */
-export const CatalogFallback = () => (
-  <CatalogView filters={DEFAULT_CATALOG_FILTERS} onFiltersChange={noop} onReset={noop} />
+export const CatalogFallback = ({ providers }: CatalogFallbackProps) => (
+  <CatalogView providers={providers} filters={DEFAULT_CATALOG_FILTERS} onFiltersChange={noop} onReset={noop} />
 );

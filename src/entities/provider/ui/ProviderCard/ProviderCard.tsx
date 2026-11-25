@@ -56,7 +56,7 @@ export const ProviderCard = ({ provider, categoryLabel, categoryIcon, locationLa
                 {provider.name}
               </Link>
             </h3>
-            <ProviderRating rating={provider.rating} reviewsCount={provider.reviewsCount} />
+            <ProviderRating rating={provider.rating} />
           </div>
         </div>
 
