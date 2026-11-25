@@ -150,7 +150,11 @@ export const SubmitProviderForm = () => {
         return current;
       }
       const next = [...current];
-      const [photo] = next.splice(index, 1);
+      const photo = next[index];
+      if (!photo) {
+        return current;
+      }
+      next.splice(index, 1);
       return [photo, ...next];
     });
   };
@@ -207,12 +211,16 @@ export const SubmitProviderForm = () => {
     );
   }
 
-  const fieldError = (field: FormError['field']) =>
-    error?.field === field ? (
+  const fieldError = (field: FormError['field']) => {
+    if (!error || error.field !== field) {
+      return null;
+    }
+    return (
       <p className={styles.error} role="alert">
         {error.message}
       </p>
-    ) : null;
+    );
+  };
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate>
