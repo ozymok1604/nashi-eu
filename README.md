@@ -37,6 +37,11 @@ npm run build   # production build
 Set them in `.env.local` for local development, and under **Project Settings → Environment Variables** on Vercel.
 `NEXT_PUBLIC_*` values are inlined into the browser bundle, so rebuild after changing those. The secret key stays on the server.
 
+### TikTok Pixel
+
+The TikTok Pixel loads on the production domain only and sends a page view on every navigation.
+Unlike Umami it sets cookies and sends device data to TikTok, and it currently loads without a consent banner.
+
 ### Deploying to Vercel
 
 Import the repository on Vercel and add the Supabase variables from the table above.

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import { inter, siteMetadata, siteViewport, UmamiScript } from '@core';
+import { inter, siteMetadata, siteViewport, TikTokPixel, UmamiScript } from '@core';
 
 export const metadata = siteMetadata;
 export const viewport = siteViewport;
@@ -16,6 +16,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       <body>
         {children}
         <UmamiScript />
+        <TikTokPixel />
       </body>
     </html>
   );
