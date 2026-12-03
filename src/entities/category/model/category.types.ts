@@ -12,6 +12,7 @@ export type CategoryId =
   | 'media'
   | 'pets'
   | 'cleaning'
+  | 'events'
   | 'other';
 
 export type Category = {

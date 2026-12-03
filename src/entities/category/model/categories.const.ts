@@ -13,5 +13,6 @@ export const categories: readonly Category[] = [
   { id: 'media', label: 'Фото і відео', icon: 'media' },
   { id: 'pets', label: 'Тварини', icon: 'pets' },
   { id: 'cleaning', label: 'Прибирання', icon: 'cleaning' },
+  { id: 'events', label: 'Event-послуги', icon: 'events' },
   { id: 'other', label: 'Інше', icon: 'other' },
 ];
